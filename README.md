@@ -8,33 +8,28 @@ GitHub 원격 저장소: `git@github.com:jinhyukPark87/bmt.git`
 
 ## 설치 및 팀 설정
 
-### 1. 요구 사항
+이 저장소는 Windows / Linux / Mac별로 설치 및 실행 방법을 분리하여 안내합니다.
+
+- Windows: [docs/setup-windows.md](docs/setup-windows.md)
+- Linux: [docs/setup-linux.md](docs/setup-linux.md)
+- Mac: [docs/setup-mac.md](docs/setup-mac.md)
+
+### 1. 공통 요구 사항
 
 - Python 3.8 이상
-- Windows 환경에서 작업하는 경우 PowerShell 또는 cmd 사용
-- AWS S3 업로드를 실제로 쓰려면 나중에 `boto3` 설치 및 AWS 자격 증명이 필요합니다. 현재 기본 `--dry-run` 모드에서는 AWS 계정 없이도 실행 가능합니다.
+- Git으로 저장소를 로컬에 복제한 상태
+- AWS S3 업로드를 실제로 사용하려면 `boto3`와 AWS 자격 증명이 필요합니다.
+- 현재 기본 `--dry-run` 모드에서는 AWS 계정 없이도 실행 가능합니다.
 
-### 2. 로컬 개발 환경 준비
+### 2. 공통 설정
 
-```powershell
-cd C:\dataTeam\bmt
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-```
-
-### 3. 의존성 설치
-
-이 프로젝트는 현재 Python 표준 라이브러리 기반으로 구성되어 있어 별도 패키지가 없습니다. 하지만 `poetry`를 사용하는 경우 아래 명령으로 의존성 관리를 할 수 있습니다.
-
-```powershell
-pip install poetry
-poetry install
-```
-
-### 4. 설정 파일
-
-기본 설정은 `bmt_config.json` 또는 환경 변수 `BMT_CONFIG`로 지정한 파일에서 읽습니다.
+- 설정 파일: `bmt_config.json`
+- 환경 변수: `BMT_CONFIG`
+- 공통 구성 항목:
+  - `metadata_db`: SQLite 메타데이터 저장 파일
+  - `s3.bucket`: 증적 업로드 S3 버킷 (현재 Phase 1/2에서는 업로드 스텁)
+  - `s3.prefix`: S3 경로 접두사
+  - `evidence_dir`: 로컬 증적 저장 폴더
 
 기본 설정 파일 예:
 
@@ -49,39 +44,47 @@ poetry install
 }
 ```
 
-- `metadata_db`: SQLite 메타데이터 저장 파일
-- `s3.bucket`: 증적 업로드 S3 버킷 (현재 Phase 1/2에서는 업로드 스텁)
-- `s3.prefix`: S3 경로 접두사
-- `evidence_dir`: 로컬 증적 저장 폴더
+환경 변수 설정 예:
 
-환경 변수로 설정하려면 PowerShell에서:
+- Windows PowerShell:
 
 ```powershell
-$env:BMT_CONFIG = "C:\dataTeam\bmt\bmt_config.json"
+$env:BMT_CONFIG = "C:\path\to\bmt\bmt_config.json"
 ```
 
-Windows 영구 설정은:
+- Linux / Mac Bash:
 
-```powershell
-setx BMT_CONFIG "C:\dataTeam\bmt\bmt_config.json"
+```bash
+export BMT_CONFIG="/path/to/bmt/bmt_config.json"
 ```
 
-### 5. 실행 방법
+### 3. 의존성 설치
+
+이 프로젝트는 현재 Python 표준 라이브러리 기반으로 구성되어 있어 별도 패키지가 없습니다. 하지만 `poetry`를 사용하는 경우 아래 명령으로 의존성 관리를 할 수 있습니다.
 
 ```powershell
+pip install poetry
+poetry install
+```
+
+### 4. 실행 방법
+
+아래 명령은 모든 플랫폼에서 동일하게 실행할 수 있는 공통 명령입니다.
+
+```bash
 python -m bmt.cli.main run --engine redshift --suite 07 --dry-run
 ```
 
-- `--engine`: 현재는 `redshift` 기본 테스트 값
+- `--engine`: 현재는 `redshift`를 기본 테스트 값으로 사용
 - `--suite`: 시나리오 묶음 ID, 예: `07`
 - `--dry-run`: 실제 DB 접속 없이 전체 흐름과 리포트만 생성
 
-### 6. 실행 결과 위치
+### 5. 실행 결과 위치
 
 실행하면 아래 경로에 증적 파일과 Markdown 리포트가 생성됩니다.
 
-- `evidence\YYYY-MM-DD\<run_id>\run_report.md`
-- `evidence\YYYY-MM-DD\<run_id>\summary.md`
+- `evidence/YYYY-MM-DD/<run_id>/run_report.md`
+- `evidence/YYYY-MM-DD/<run_id>/summary.md`
 
 생성되는 주요 파일:
 
@@ -108,7 +111,7 @@ python -m bmt.cli.main run --engine redshift --suite 07 --dry-run
 
 실제 S3 업로드를 사용하려면 나중에 다음을 설치하고 AWS 자격 증명을 구성해야 합니다.
 
-```powershell
+```bash
 python -m pip install boto3
 aws configure
 ```
@@ -117,12 +120,13 @@ aws configure
 
 ## 빠른 시작 요약
 
-1. `cd C:\dataTeam\bmt`
-2. `python -m venv .venv`
-3. `.\.venv\Scripts\Activate.ps1`
-4. `python -m pip install --upgrade pip`
-5. `python -m bmt.cli.main run --engine redshift --suite 07 --dry-run`
+1. OS별 설치 가이드를 확인하세요.
+   - Windows: [docs/setup-windows.md](docs/setup-windows.md)
+   - Linux: [docs/setup-linux.md](docs/setup-linux.md)
+   - Mac: [docs/setup-mac.md](docs/setup-mac.md)
+2. 가상 환경을 생성하고 활성화하세요.
+3. `python -m bmt.cli.main run --engine redshift --suite 07 --dry-run`를 실행하세요.
 
 ---
 
-위 내용을 참고하면 팀원들이 로컬 실행 환경을 맞추고, 설정 파일과 실행 커맨드를 이해하는 데 도움이 됩니다.
+위 내용을 참고하면 팀원들이 공통 설정과 OS별 설치 절차를 분리해서 이해할 수 있습니다.
