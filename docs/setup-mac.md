@@ -3,11 +3,24 @@
 ## 1. 사전 요구 사항
 
 - Python 3.8 이상 설치
-  - Homebrew 사용자: `brew install python@3.11`
 - Terminal 사용
 - Git으로 저장소가 로컬에 복제된 상태
 
-## 2. 저장소 위치
+## 2. Python 설치 방법
+
+Homebrew가 설치된 경우 아래 명령으로 Python을 설치할 수 있습니다.
+
+```bash
+brew install python@3.11
+```
+
+설치 후 버전 확인:
+
+```bash
+python3 --version
+```
+
+## 3. 저장소 위치
 
 ```bash
 cd /path/to/bmt

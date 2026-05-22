@@ -6,7 +6,21 @@
 - PowerShell 실행 가능
 - Git으로 저장소가 로컬에 복제된 상태
 
-## 2. 저장소 위치
+## 2. Python 설치 방법
+
+Windows에서는 공식 Python 설치 프로그램을 사용하거나 `winget`으로 설치할 수 있습니다.
+
+```powershell
+winget install Python.Python.3
+```
+
+설치 후 버전 확인:
+
+```powershell
+python --version
+```
+
+## 3. 저장소 위치
 
 ```powershell
 cd C:\dataTeam\bmt

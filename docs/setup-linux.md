@@ -6,7 +6,28 @@
 - Bash 셸 사용
 - Git으로 저장소가 로컬에 복제된 상태
 
-## 2. 저장소 위치
+## 2. Python 설치 방법
+
+Ubuntu/Debian 기반 시스템에서는 아래 명령으로 Python을 설치할 수 있습니다.
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip
+```
+
+CentOS/RHEL 기반 시스템에서는 아래 명령을 사용합니다.
+
+```bash
+sudo yum install -y python39 python39-venv python39-pip
+```
+
+설치 후 버전 확인:
+
+```bash
+python3 --version
+```
+
+## 3. 저장소 위치
 
 ```bash
 cd /path/to/bmt
